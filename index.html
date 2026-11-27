@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mulago Hospital Appointment Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f5f7;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #006747;
+        }
+
+        p {
+            text-align: center;
+            color: #555;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input[type="radio"] {
+            width: auto;
+        }
+
+        .radio-group label {
+            display: inline-block;
+            margin-right: 20px;
+        }
+
+        button {
+            background-color: #006747;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #004d35;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Mulago National Referral Hospital</h1>
+
+        <p>Outpatient Clinic Appointment Request Form</p>
+
+        <form action="submit_appointment.php" method="POST">
+
+            <!-- Patient Full Name -->
+            <label for="fullname">Full Name:</label>
+
+            <input
+                type="text"
+                id="fullname"
+                name="fullname"
+                placeholder="Enter your full name"
+                maxlength="80"
+                required
+            >
+
+            <!-- Phone Number -->
+            <label for="phone">Phone Number:</label>
+
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="0772123456 or +256772123456"
+                pattern="(\+256|0)7[0-9]{8}"
+                maxlength="13"
+                required
+            >
+
+            <!-- Email Address -->
+            <label for="email">Email Address:</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="example@gmail.com"
+                maxlength="100"
+                required
+            >
+
+            <!-- Date of Birth -->
+            <label for="dob">Date of Birth:</label>
+
+            <input
+                type="date"
+                id="dob"
+                name="dob"
+                min="1900-01-01"
+                max="2026-11-27"
+                required
+            >
+
+            <!-- Patient Type -->
+            <label>Patient Type:</label>
+
+            <div class="radio-group">
+
+                <label for="new">
+                    <input
+                        type="radio"
+                        id="new"
+                        name="patient_type"
+                        value="New"
+                        required
+                    >
+                    New
+                </label>
+
+                <label for="returning">
+                    <input
+                        type="radio"
+                        id="returning"
+                        name="patient_type"
+                        value="Returning"
+                    >
+                    Returning
+                </label>
+
+            </div>
+
+            <!-- Clinic Selection -->
+            <label for="clinic">Select Preferred Clinic:</label>
+
+            <select id="clinic" name="clinic" required>
+
+                <option value="">-- Choose a Clinic --</option>
+
+                <option value="General Medicine">
+                    General Medicine Clinic
+                </option>
+
+                <option value="Paediatrics">
+                    Paediatrics Clinic
+                </option>
+
+                <option value="Dental">
+                    Dental Clinic
+                </option>
+
+                <option value="Eye">
+                    Eye Clinic
+                </option>
+
+                <option value="Maternity">
+                    Maternity Clinic
+                </option>
+
+                <option value="Surgical">
+                    Surgical Outpatient Clinic
+                </option>
+
+            </select>
+
+            <!-- Preferred Appointment Date -->
+            <label for="appointment_date">
+                Preferred Appointment Date:
+            </label>
+
+            <input
+                type="date"
+                id="appointment_date"
+                name="appointment_date"
+                min="2026-11-27"
+                max="2027-11-27"
+                required
+            >
+
+            <!-- Preferred Appointment Time -->
+            <label for="appointment_time">
+                Preferred Appointment Time:
+            </label>
+
+            <input
+                type="time"
+                id="appointment_time"
+                name="appointment_time"
+                required
+            >
+
+            <!-- Symptoms -->
+            <label for="symptoms">
+                Describe Your Symptoms:
+            </label>
+
+            <textarea
+                id="symptoms"
+                name="symptoms"
+                rows="5"
+                maxlength="500"
+                placeholder="Briefly describe your symptoms..."
+                required
+            ></textarea>
+
+            <!-- Submit Button -->
+            <button type="submit">
+                Submit Appointment Request
+            </button>
+
+            <button type="reset">
+                Clear Form
+            </button>
+
+        </form>
+
+        <div class="footer">
+            Mulago National Referral Hospital |
+            Patient Appointment Services
+        </div>
+
+    </div>
+
+</body>
+</html>
